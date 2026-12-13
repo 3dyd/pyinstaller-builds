@@ -29,9 +29,9 @@ jobs:
             mingw-w64-i686-python
 
       - name: Prepare environment
-        env:
-          PIP_BREAK_SYSTEM_PACKAGES: 1
         run: |
+          python -m venv venv
+          source venv/bin/activate
           python -m ensurepip
           python -m pip install --upgrade pip hatchling
 
@@ -44,6 +44,7 @@ jobs:
 
       - name: Build for Vista
         run: |
+          source venv/bin/activate
           cd vista/bootloader
           CFLAGS=-DPSAPI_VERSION=1 LDFLAGS=-lpsapi python waf all --target-arch=32bit --gcc
           cd ..
@@ -60,6 +61,7 @@ jobs:
 
       - name: Build for XP
         run: |
+          source venv/bin/activate
           cd xp/bootloader
           python waf all --target-arch=32bit --gcc
           cd ..
