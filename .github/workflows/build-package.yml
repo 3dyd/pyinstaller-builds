@@ -36,7 +36,7 @@ jobs:
           python -m pip install --upgrade pip hatchling
 
       - name: Checkout for Vista
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: pyinstaller/pyinstaller
           ref: v${{ inputs.version }}
@@ -53,7 +53,7 @@ jobs:
           python -m hatchling build
 
       - name: Checkout for XP
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 3dyd/pyinstaller
           ref: ${{ inputs.version }}-xp
